@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Astra Reads - school management and CBC teaching companion for administrators, teachers and parents.">
+<link rel="canonical" href="{{PUBLIC_URL}}/">
 <title>Astra Reads — CBC Teaching Companion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Mono:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#EDE3C8;
@@ -27,17 +29,17 @@
   body{
     background:var(--paper);
     color:var(--ink);
-    font-family:'Space Mono', monospace;
+    font-family:'Nunito', monospace;
     -webkit-font-smoothing:antialiased;
   }
   ::selection{ background:var(--gold); color:var(--cream); }
   h1,h2,h3,.display{
-    font-family:'Fraunces', serif;
+    font-family:'Poppins', serif;
     font-weight:700;
     letter-spacing:-0.01em;
     margin:0;
   }
-  .hand{ font-family:'Caveat', cursive; }
+  .hand{ font-family:'Poppins', cursive; }
   button{ font-family:inherit; cursor:pointer; }
   a{ color:inherit; }
 
@@ -106,7 +108,7 @@
     color:var(--cream);
     border:1px solid rgba(248,242,225,0.25);
     padding:8px;
-    font-family:'Space Mono',monospace;
+    font-family:'Nunito',monospace;
     font-size:12px;
   }
 
@@ -147,7 +149,7 @@
     transform:rotate(-9deg);
     color:var(--red);
     text-align:center;
-    font-family:'Space Mono',monospace;
+    font-family:'Nunito',monospace;
     font-size:10px;
     letter-spacing:0.08em;
     text-transform:uppercase;
@@ -161,7 +163,7 @@
     border:1px dashed var(--red);
     border-radius:50%;
   }
-  .stamp b{ display:block; font-family:'Fraunces',serif; font-size:15px; font-weight:700; margin:4px 0; letter-spacing:0; }
+  .stamp b{ display:block; font-family:'Poppins',serif; font-size:15px; font-weight:700; margin:4px 0; letter-spacing:0; }
 
   /* ---- Hero ---- */
   .hero{
@@ -190,7 +192,7 @@
     padding:20px;
     box-shadow:3px 3px 0 rgba(36,31,24,0.06);
   }
-  .card .k{ font-size:28px; font-family:'Fraunces',serif; font-weight:700; color:var(--green-dark); }
+  .card .k{ font-size:28px; font-family:'Poppins',serif; font-weight:700; color:var(--green-dark); }
   .card .l{ font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); margin-top:4px; }
 
   /* ---- Forms ---- */
@@ -201,7 +203,7 @@
     border:1.5px solid var(--rule);
     border-radius:3px;
     padding:10px 12px;
-    font-family:'Space Mono',monospace;
+    font-family:'Nunito',monospace;
     font-size:13.5px;
     color:var(--ink);
   }
@@ -242,7 +244,7 @@
     font-size:13px;
     line-height:1.7;
     color:var(--ink);
-    font-family:'Space Mono', monospace;
+    font-family:'Nunito', monospace;
   }
   .doc-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:16px; border-bottom:2px solid var(--green-dark); padding-bottom:14px;}
   .loading{ color:var(--ink-soft); font-style:italic; }
@@ -258,7 +260,7 @@
   }
   .price-card.selected{ border-color:var(--red); box-shadow:3px 3px 0 var(--red); }
   .price-card .tier{ font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--red); font-weight:700; }
-  .price-card .amount{ font-family:'Fraunces',serif; font-size:32px; font-weight:700; color:var(--green-dark); }
+  .price-card .amount{ font-family:'Poppins',serif; font-size:32px; font-weight:700; color:var(--green-dark); }
   .price-card ul{ margin:0; padding-left:18px; font-size:12.5px; line-height:1.9; color:var(--ink-soft); }
   .badge{ display:inline-block; background:var(--gold); color:var(--cream); font-size:10px; padding:3px 8px; border-radius:2px; text-transform:uppercase; letter-spacing:0.06em; margin-top:4px; }
 
@@ -279,7 +281,7 @@
   .tt-editable input{
     width:82px; border:none; background:transparent;
     text-align:center; font-size:11px; padding:8px 4px;
-    font-family:'Space Mono',monospace; color:var(--ink);
+    font-family:'Nunito',monospace; color:var(--ink);
   }
   .tt-editable input:focus{ outline:2px solid var(--gold); outline-offset:-2px; background:var(--cream); position:relative; z-index:1; }
 
@@ -331,20 +333,31 @@
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<style>
+:root{--paper:#E6F4FD;--rule:#A9D8F5;--green-dark:#2A0A4A;--green:#3B1466;--green-light:#5B2A91;--ink:#1F1233;--ink-soft:#4C3D66;--gold:#4FC3F7;--cream:#FFFFFF;--radius:12px}
+body,button,input,select,textarea{font-family:'Nunito',system-ui,sans-serif}
+.panel,.card{border-radius:14px;box-shadow:0 4px 16px rgba(42,10,74,.10)}
+body.not-principal .tab[data-tab="7"],body.not-principal .tab[data-tab="8"],body.not-principal .tab[data-tab="9"]{display:none}
+</style>
 </head>
 <body>
 <div id="prototype-audit-notice" style="padding:10px 16px;background:#fff3cd;color:#594400;border-bottom:1px solid #e0c56b;font:12px/1.5 Arial,sans-serif;">
-<strong>Prototype status:</strong> This is a front-end prototype. School linking depends on the host-provided shared-storage service. It does not yet implement authenticated parent accounts, private direct messaging, end-to-end encryption, or live subscription billing. Do not enter real learner, parent, teacher, financial or other confidential information.
+<strong>Deployment notice:</strong> Logins, school-scoped storage, subscription checks, and whole-file encrypted SQLite storage use this server. M-Pesa confirmation is manual; messages are not end-to-end encrypted. Keep the database, application, and backup keys protected separately, deploy behind HTTPS, and complete a privacy/security review before entering real learner or financial information.
 </div>
 <div id="root"></div>
 
 <div id="gate" style="position:fixed;inset:0;z-index:999;background:#fff;color:#111;overflow:auto;font-family:sans-serif;padding:24px"><div style="max-width:420px;margin:auto">
-<h2>Astra Reads</h2><form id="login" style="display:grid;gap:8px"><input name="code" placeholder="School code" required><input name="login" placeholder="Username (teacher: email, parent: phone)" required><input name="password" type="password" placeholder="Password (teacher: phone, parent: email)" required><button>Log in</button></form>
-<details><summary>Administrator: register a school</summary><form id="reg" style="display:grid;gap:8px"><input name="school" placeholder="School name" required><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Your email" required><input name="password" type="password" minlength="10" placeholder="New password (10+ characters)" required><button>Register</button></form></details><p id="msg"></p></div></div>
+<h2>Astra Reads</h2><h3>Administrator: create your account</h3><form id="reg" style="display:grid;gap:8px"><input name="school" placeholder="School name" required><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Your email" required><input name="password" type="password" minlength="10" placeholder="Create a password (10+ characters)" required><button>Create account</button></form>
+<details><summary>Administrator: sign in to pay or renew</summary><form id="bill" style="display:grid;gap:8px"><input name="email" type="email" placeholder="Your email" required><input name="password" type="password" placeholder="Your password" required><button>See payment details</button></form></details>
+<form id="pay" style="display:none;gap:10px;border:1px solid #999;border-radius:12px;padding:12px;margin-top:10px"><b>Choose your plan</b><label style="display:block;border:2px solid #3B1466;border-radius:12px;padding:12px;cursor:pointer"><input type="radio" name="plan" value="monthly" required> <b>Monthly: KES 1,000</b> (30 days)</label><label style="display:block;border:2px solid #3B1466;border-radius:12px;padding:12px;cursor:pointer"><input type="radio" name="plan" value="termly"> <b>Termly: KES 3,000</b> (3 months)</label><span>Send the amount by M-Pesa to <b>0703619757</b></span><button type="button" onclick="if(![...this.form.plan].some(r=>r.checked)){alert('Choose a plan first.');return;}this.hidden=true;document.getElementById('codeBox').style.display='grid';this.form.ref.focus()" id="showCode">Enter M-Pesa code</button><div id="codeBox" style="display:none;gap:8px"><input name="ref" placeholder="M-Pesa transaction code" required><button>Submit code</button></div></form>
+<h3>Already have a school code? Log in</h3>
+<form id="login" style="display:grid;gap:8px"><input name="code" placeholder="School code" required><input name="login" placeholder="Username (teacher: email, parent: phone)" required><input name="password" type="password" placeholder="Password (new accounts change initial email/phone password at first login)" required><button>Log in</button></form>
+<p id="public-stats" aria-live="polite" style="font-size:13px;color:#444;margin:8px 0">Loading Astra Reads usage counts…</p>
+<p id="msg"></p></div></div>
 <div id="bar" style="position:fixed;right:10px;bottom:10px;z-index:998" hidden><button id="bAdd">Add member</button> <button id="bList">Members</button></div>
 <script>
 (function(){
-  let token='', me;
+  let token='', me, subscriptionTimer;
   const NO_SERVER='The Astra Reads server is not reachable. Start it with: node server.js, then open http://localhost:3000';
   const $=id=>document.getElementById(id), safe=v=>String(v||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   async function api(path, body){
@@ -352,22 +365,44 @@
     let d; try{ d=await r.json(); }catch(e){ throw new Error(NO_SERVER); } if(!r.ok) throw new Error(d.error?.message||d.error); return d;
   }
   const guard=fn=>async(...a)=>{ try{ await fn(...a); }catch(e){ alert(e.message); } };
+  const base={};
   window.storage={
-    async get(key){ const d=await api('kv',{op:'get',key}); if(d.value===null) throw new Error('No value'); return {key,value:d.value}; },
-    async set(key,value){ await api('kv',{op:'set',key,value}); return {key,value}; },
+    async get(key){ const d=await api('kv',{op:'get',key}); base[key]=d.value; if(d.value===null) throw new Error('No value'); return {key,value:d.value}; },
+    async set(key,value){ const d=await api('kv',{op:'set',key,value,...(key.endsWith(':assessment')?{base:base[key]}:{})}); base[key]=d.value||value; return {key,value:base[key]}; },
     async delete(key){ await api('kv',{op:'delete',key}); return {key,deleted:true}; }
   };
   window.astraAI=async o=>{ try{ const d=await api('ai',JSON.parse(o.body)); return new Response(JSON.stringify(d)); }catch(e){ alert(e.message); throw e; } };
-  window.astraPay=guard(async()=>{ const ref=prompt('Send KES 2,000 by M-Pesa to 0703619757, then enter the M-Pesa transaction code:'); if(!ref) return; await api('payment',{ref}); alert('Sent to the developer to confirm.'); });
+  window.astraAudit=()=>api('marks-audit',{});
+  window.astraTeaching=body=>api('teaching',body||{});
+  window.astraParentLinks=body=>api('parent-links',body||{});
+  window.astraPay=guard(async()=>{
+    const ref=prompt('Send '+(state.tier==='monthly'?'KES 1,000':'KES 3,000')+' by M-Pesa to 0703619757, then enter the M-Pesa transaction code:');
+    if(!ref) return;
+    await api('payment',{ref,plan:state.tier});
+    alert('Sent to the developer to confirm.');
+  });
   window.astraAdd=guard(async role=>{ role=role||prompt('Role: teacher or parent','teacher'); if(!role) return;
     const name=prompt('Full name'), email=name&&prompt('Email'), phone=email&&prompt('Phone number'); if(!phone) return;
-    await api('members',{op:'add',role:role.trim().toLowerCase(),name,email,phone}); alert('Member added.'); });
+    await api('members',{op:'add',role:role.trim().toLowerCase(),name,email,phone});
+    window.astraMembers=(await api('members',{})).members; alert('Member added.'); });
   $('bAdd').onclick=()=>window.astraAdd();
-  $('bList').onclick=guard(async()=>{ const d=await api('members',{}); const l=prompt(d.members.map(m=>m.role+': '+m.name+' ('+m.login+')').join('\n')+'\n\nType a username to remove, or Cancel'); if(l){ await api('members',{op:'remove',login:l}); alert('Removed.'); } });
+  $('bList').onclick=guard(async()=>{ const d=await api('members',{}); window.astraMembers=d.members; const l=prompt(d.members.map(m=>m.role+': '+m.name+' ('+m.login+')').join('\n')+'\n\nType a username to remove, or Cancel'); if(l){ await api('members',{op:'remove',login:l}); window.astraMembers=(await api('members',{})).members; alert('Removed.'); } });
+  async function refreshPublicStats(){
+    const target=$('public-stats');
+    try{
+      const response=await fetch('/stats',{cache:'no-store'});
+      if(!response.ok) throw new Error('Counts are unavailable.');
+      const counts=await response.json();
+      target.textContent=`Schools: ${counts.schools} · Administrators: ${counts.administrators} · Teachers: ${counts.teachers} · Parents: ${counts.parents}`;
+    }catch{ target.textContent='Astra Reads usage counts are temporarily unavailable.'; }
+  }
+  refreshPublicStats();
+  setInterval(refreshPublicStats,60000);
   async function family(extra){
-    const d=await api('family',extra||{}), s=d.structure;
+    const d=await api('family',extra||{}), records=await api('parent-records',{}), s=d.structure;
     const files=l=>(l||[]).filter(Boolean).map(f=>`<button data-f="${safe(f.id)}" data-n="${safe(f.name)}">${safe(f.name)}</button>`).join(' ');
-    $('gate').innerHTML=`<div style="max-width:600px;margin:auto"><h2>Parents: ${safe(me.name)}</h2><h3>Fee structure</h3><pre style="white-space:pre-wrap">${safe(s?s.items:'Not published yet')}</pre>${s?files([s.doc]):''}<p>${safe(d.bank)}</p><h3>Messages</h3>${d.posts.map((p,i)=>`<hr><b>${safe(p.by)}</b> ${safe(p.at)}<p>${safe(p.text)}</p>${files(p.files)}${(p.replies||[]).map(r=>`<p style="margin-left:16px"><b>${safe(r.by)}</b>: ${safe(r.text)} ${files(r.files)}</p>`).join('')}<textarea id="t${i}" style="width:100%" placeholder="Reply"></textarea><input type="file" id="f${i}"><button data-r="${i}">Send</button>`).join('')}</div>`;
+    const children=(records.children||[]).map(child=>`<article style="border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0"><h4>${safe(child.name)}</h4><p>Admission number: ${safe(child.admissionNumber)} · Class: ${safe(child.className||'Not listed')}${child.stream?' · Stream: '+safe(child.stream):''}</p><h5>Progressive records</h5>${child.progress.length?`<div style="overflow:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th align="left">Subject</th><th align="left">Assessment</th><th align="left">Mark</th><th align="left">Updated</th></tr></thead><tbody>${child.progress.map(row=>`<tr><td>${safe(row.subject)}</td><td>${safe(row.assessment)}</td><td>${safe(row.mark)}</td><td>${safe(new Date(row.updatedAt).toLocaleDateString())}</td></tr>`).join('')}</tbody></table></div>`:'<p>No progressive marks have been recorded yet.</p>'}</article>`).join('');
+    $('gate').innerHTML=`<div style="max-width:760px;margin:auto"><h2>Parents: ${safe(me.name)}</h2><h3>My learners</h3>${children||'<p>No learner has been linked to this account yet. Please contact the school administrator.</p>'}<h3>Fee structure</h3><pre style="white-space:pre-wrap">${safe(s?s.items:'Not published yet')}</pre>${s?files([s.doc]):''}<h3>Fee payment account details</h3><p style="white-space:pre-wrap">${safe(d.bank||'The school has not added payment details yet.')}</p><h3>Online classes</h3>${(d.lessons||[]).map(l=>`<p>${safe(l.title)} ${safe(l.when.replace('T',' '))} <a href="${safe(/^https:/.test(l.link)?l.link:'#')}" target="_blank" rel="noopener">Join</a></p>`).join('')||'<p>None yet</p>'}<h3>Revision materials</h3><p>${files((d.revision||[]).map(r=>({id:r.id,name:r.name||r.fileName||r.title||'Revision file'})))||'None yet'}</p><h3>Messages</h3>${d.posts.map((p,i)=>`<hr><b>${safe(p.by)}</b> ${safe(p.at)}<p>${safe(p.text)}</p>${files(p.files)}${(p.replies||[]).map(r=>`<p style="margin-left:16px"><b>${safe(r.by)}</b>: ${safe(r.text)} ${files(r.files)}</p>`).join('')}<textarea id="t${i}" style="width:100%" placeholder="Reply"></textarea><input type="file" id="f${i}"><button data-r="${i}">Send</button>`).join('')}</div>`;
     document.querySelectorAll('[data-f]').forEach(b=>b.onclick=guard(async()=>{ const x=await api('family',{op:'file',id:b.dataset.f}), a=document.createElement('a'); a.href=x.data; a.download=b.dataset.n; a.click(); }));
     document.querySelectorAll('[data-r]').forEach(b=>b.onclick=guard(async()=>{ const i=b.dataset.r, f=$('f'+i).files[0];
       const file=f&&{name:f.name,data:await new Promise(ok=>{const r=new FileReader(); r.onload=()=>ok(r.result); r.readAsDataURL(f);})};
@@ -375,14 +410,55 @@
   }
   api('ping',{}).catch(e=>{ if(e.message===NO_SERVER) $('msg').textContent=NO_SERVER; });
   const data=e=>Object.fromEntries(new FormData(e.target));
-  $('reg').onsubmit=async e=>{ e.preventDefault(); try{ $('msg').textContent=(await api('register',data(e))).message; e.target.reset(); }catch(x){ $('msg').textContent=x.message; } };
+  let creds;
+  const showPay=c=>{ creds=c; $('pay').style.display='grid'; $('showCode').hidden=false; $('codeBox').style.display='none'; $('pay').scrollIntoView({behavior:'smooth'}); };
+  async function enterApp(){
+    if(me.role==='parent'){
+      if(!me.subscription.active){
+        $('gate').innerHTML='<div style="max-width:420px;margin:auto"><h2>Subscription inactive</h2><p>Please contact your school administrator to renew. School records are retained.</p></div>';
+        return;
+      }
+      return await family();
+    }
+    window.astraRole=me.role; window.astraPlan=me.subscription; state.currentUserName=me.name;
+    state.tier=me.subscription.plan||state.tier;
+    if(subscriptionTimer) clearInterval(subscriptionTimer);
+    if(me.subscription.expiresAt) subscriptionTimer=setInterval(()=>{
+      if(window.astraPlan?.active && Date.now()>=window.astraPlan.expiresAt){
+        window.astraPlan.active=false;
+        if(me.role==='admin'){ state.tab=7; render(); }
+        else if(me.role==='parent') $('gate').innerHTML='<div style="max-width:420px;margin:auto"><h2>Subscription inactive</h2><p>Please contact your school administrator to renew. School records are retained.</p></div>';
+        else render();
+      }
+    },30000);
+    $('bar').hidden=me.role!=='admin';
+    if(!me.subscription.active){
+      $('gate').hidden=true; state.schoolCode=me.code; state.tab=7; render(); return;
+    }
+    $('gate').hidden=true;
+    let exists=true; try{ await window.storage.get('school:'+me.code+':profile'); }catch(x){ if(x.message==='No value') exists=false; else throw x; }
+    if(exists){ state.schoolCodeInput=me.code; await joinSchoolLink(); } else { state.schoolCode=me.code; if(me.role==='admin') await syncSchoolNow(); render(); }
+    if(me.role==='admin') window.astraMembers=(await api('members',{})).members;
+    if(me.role==='teacher') window.astraTeachingAssignments=(await window.astraTeaching({op:'get'})).assignments;
+    await loadOffice(); render();
+  }
+  function requirePasswordChange(){
+    $('gate').innerHTML='<div style="max-width:420px;margin:auto"><h2>Set a new password</h2><p>For account security, choose a unique password with at least 12 characters before continuing.</p><form id="firstPassword" style="display:grid;gap:8px"><input name="password" type="password" minlength="12" autocomplete="new-password" placeholder="New password (12+ characters)" required><input name="confirm" type="password" minlength="12" autocomplete="new-password" placeholder="Confirm new password" required><button>Update password</button></form><p id="firstPasswordMessage"></p></div>';
+    $('firstPassword').onsubmit=async e=>{
+      e.preventDefault(); const c=data(e);
+      if(c.password!==c.confirm){ $('firstPasswordMessage').textContent='Passwords do not match.'; return; }
+      try{ await api('change-password',{password:c.password}); me.mustChangePassword=false; await enterApp(); }
+      catch(err){ $('firstPasswordMessage').textContent=err.message; }
+    };
+  }
+  $('reg').onsubmit=async e=>{ e.preventDefault(); try{ const c=data(e); $('msg').textContent=(await api('register',c)).message; showPay({email:c.email,password:c.password}); e.target.reset(); }catch(x){ $('msg').textContent=x.message; } };
+  $('bill').onsubmit=async e=>{ e.preventDefault(); try{ const c=data(e); await api('billing',c); showPay(c); $('msg').textContent=''; }catch(x){ $('msg').textContent=x.message; } };
+  $('pay').onsubmit=async e=>{ e.preventDefault(); try{ $('msg').textContent=(await api('billing',{...creds,...data(e)})).message; e.target.reset(); }catch(x){ $('msg').textContent=x.message; } };
   $('login').onsubmit=async e=>{ e.preventDefault();
     try{
       me=await api('login',data(e)); token=me.token;
-      if(me.role==='parent') return await family();
-      $('gate').hidden=true; $('bar').hidden=me.role!=='admin'; state.currentUserName=me.name;
-      let exists=true; try{ await window.storage.get('school:'+me.code+':profile'); }catch(x){ if(x.message!=='No value') throw x; exists=false; }
-      if(exists){ state.schoolCodeInput=me.code; await joinSchoolLink(); } else { state.schoolCode=me.code; if(me.role==='admin') await syncSchoolNow(); render(); }
+      if(me.mustChangePassword){ requirePasswordChange(); return; }
+      await enterApp();
     }catch(x){ $('gate').hidden=false; $('msg').textContent=x.message; }
   };
 })();
@@ -467,7 +543,7 @@ const STRINGS = {
     asAddColumn:"Add assessment", asColumnPlaceholder:"e.g. CAT 1", asRemoveColumn:"Remove this assessment",
     prTitle:"Pricing", prBody:"Choose the tier that fits your school.",
     prFree:"Free Trial", prFreeBody:"One month of full access, free — for schools using Astra Reads for the very first time only.",
-    prPay:"Pro School", prPayBody:"KES 2,000 per term — full access to the planner, notebook, timetable, revision, register and assessment tools for your whole school.",
+    prPay:"Pro School", prPayBody:"KES 3,000 per term — full access to the planner, notebook, timetable, revision, register and assessment tools for your whole school.",
     prPrem:"Premium School", prPremBody:"KES 15,000 per term — everything in Pro School, plus priority support and early access to new features.",
     prSelect:"Use this tier", prSelected:"Selected",
     prBankTitle:"Pay by bank transfer", prBankBody:"For Pro School and Premium School, transfer to the school's Equity Bank account and share the reference with your admin to unlock access.",
@@ -513,7 +589,7 @@ const STRINGS = {
     stAddClass:"+ Add class", stClassName:"Class / stream name", stClassNamePlaceholder:"e.g. Grade 7 East",
     stClassStudents:"Learners in this class (one per line)", stRemoveClass:"Remove class",
     stClassCount:"learners", stNoClasses:"No classes added yet — use \"Add class\" to start a register.",
-    footNote:"This is a working prototype. Lesson plan and notebook text are generated live by an AI model — check outputs against the official KICD curriculum designs before classroom use. Payment and school login are not yet connected."
+    footNote:"AI-generated lesson plans and notes are drafts — check outputs against official KICD curriculum designs before classroom use. Payment confirmation is manual; the app does not connect to a live M-Pesa billing service."
   },
   sw: {
     brandTag: "Kila somo, imepangwa.",
@@ -586,7 +662,7 @@ const STRINGS = {
     asAddColumn:"Ongeza tathmini", asColumnPlaceholder:"mf. CAT 1", asRemoveColumn:"Ondoa tathmini hii",
     prTitle:"Bei", prBody:"Chagua kiwango kinachofaa shule yako.",
     prFree:"Jaribio Bila Malipo", prFreeBody:"Mwezi mmoja wa ufikiaji kamili, bila malipo — kwa shule zinazotumia Astra Reads kwa mara ya kwanza pekee.",
-    prPay:"Shule ya Pro", prPayBody:"KES 2,000 kwa muhula — ufikiaji kamili wa kipangaji, daftari, ratiba, marudio, rejista na zana za tathmini kwa shule yako yote.",
+    prPay:"Shule ya Pro", prPayBody:"KES 3,000 kwa muhula — ufikiaji kamili wa kipangaji, daftari, ratiba, marudio, rejista na zana za tathmini kwa shule yako yote.",
     prPrem:"Shule ya Premium", prPremBody:"KES 15,000 kwa muhula — kila kitu kilichomo Shule ya Pro, pamoja na msaada wa kipaumbele na ufikiaji wa mapema wa vipengele vipya.",
     prSelect:"Tumia kiwango hiki", prSelected:"Imechaguliwa",
     prBankTitle:"Lipa kwa uhamisho wa benki", prBankBody:"Kwa Shule ya Pro na Shule ya Premium, hamisha pesa kwenye akaunti ya Equity Bank ya shule kisha ushiriki kumbukumbu (reference) na msimamizi wako ili kufungua ufikiaji.",
@@ -632,21 +708,14 @@ const STRINGS = {
     stAddClass:"+ Ongeza darasa", stClassName:"Jina la darasa / mkondo", stClassNamePlaceholder:"mf. Gredi ya 7 Mashariki",
     stClassStudents:"Wanafunzi katika darasa hili (mmoja kwa mstari)", stRemoveClass:"Ondoa darasa",
     stClassCount:"wanafunzi", stNoClasses:"Bado hakuna madarasa yaliyoongezwa — tumia \"Ongeza darasa\" kuanza.",
-    footNote:"Hii ni mfano unaofanya kazi. Maandishi ya mpango wa somo na daftari yanatengenezwa papo hapo na modeli ya AI — angalia matokeo dhidi ya miundo rasmi ya mtaala ya KICD kabla ya kutumia darasani. Malipo na kuingia kwa shule bado havijaunganishwa."
+    footNote:"Mipango ya somo na madokezo yanayotengenezwa na AI ni rasimu — hakiki dhidi ya miundo rasmi ya mtaala ya KICD kabla ya kutumia darasani. Uthibitishaji wa malipo hufanywa kwa mikono; programu haiunganishwi na huduma ya moja kwa moja ya M-Pesa."
   }
 };
 const STUB_LANGS = { fr:"Français", ar:"العربية", hi:"हिन्दी", de:"Deutsch" };
 const LENS_LANGS = { en:"English", sw:"Kiswahili", fr:"Français", ar:"العربية", hi:"हिन्दी", de:"Deutsch", es:"Español", pt:"Português" };
 const REGISTER_DAYS = ['mon','tue','wed','thu','fri'];
 
-const CBC_SUBJECTS = {
-  "7":["English","Kiswahili / KSL","Mathematics","Integrated Science","Health Education","Pre-Technical Studies","Agriculture & Nutrition","Social Studies","Religious Education","Business Studies","Life Skills Education","Physical Education & Sport","Visual Arts","Performing Arts"],
-  "8":["English","Kiswahili / KSL","Mathematics","Integrated Science","Health Education","Pre-Technical Studies","Agriculture & Nutrition","Social Studies","Religious Education","Business Studies","Life Skills Education","Physical Education & Sport","Visual Arts","Performing Arts"],
-  "9":["English","Kiswahili / KSL","Mathematics","Integrated Science","Health Education","Pre-Technical Studies","Agriculture & Nutrition","Social Studies","Religious Education","Business Studies","Life Skills Education","Physical Education & Sport","Visual Arts","Performing Arts"],
-  "10":["English","Kiswahili / KSL","Mathematics","Biology","Chemistry","Physics","Computer Studies","History & Citizenship","Geography","Religious Education","Business Studies","Agriculture","Literature in English","Fasihi ya Kiswahili"],
-  "11":["English","Kiswahili / KSL","Mathematics","Biology","Chemistry","Physics","Computer Studies","History & Citizenship","Geography","Religious Education","Business Studies","Agriculture","Literature in English","Fasihi ya Kiswahili"],
-  "12":["English","Kiswahili / KSL","Mathematics","Biology","Chemistry","Physics","Computer Studies","History & Citizenship","Geography","Religious Education","Business Studies","Agriculture","Literature in English","Fasihi ya Kiswahili"]
-};
+const CBC_SUBJECTS = {"1": ["English", "Kiswahili / KSL", "Indigenous Language", "Mathematics", "Environmental Activities", "Religious Education", "Creative Activities"], "2": ["English", "Kiswahili / KSL", "Indigenous Language", "Mathematics", "Environmental Activities", "Religious Education", "Creative Activities"], "3": ["English", "Kiswahili / KSL", "Indigenous Language", "Mathematics", "Environmental Activities", "Religious Education", "Creative Activities"], "4": ["English", "Kiswahili / KSL", "Mathematics", "Science & Technology", "Agriculture", "Social Studies", "Religious Education", "Creative Arts"], "5": ["English", "Kiswahili / KSL", "Mathematics", "Science & Technology", "Agriculture", "Social Studies", "Religious Education", "Creative Arts"], "6": ["English", "Kiswahili / KSL", "Mathematics", "Science & Technology", "Agriculture", "Social Studies", "Religious Education", "Creative Arts"], "7": ["English", "Kiswahili / KSL", "Mathematics", "Integrated Science", "Pre-Technical Studies", "Agriculture", "Social Studies", "Religious Education", "Creative Arts & Sports"], "8": ["English", "Kiswahili / KSL", "Mathematics", "Integrated Science", "Pre-Technical Studies", "Agriculture", "Social Studies", "Religious Education", "Creative Arts & Sports"], "9": ["English", "Kiswahili / KSL", "Mathematics", "Integrated Science", "Pre-Technical Studies", "Agriculture", "Social Studies", "Religious Education", "Creative Arts & Sports"], "10": ["English", "Kiswahili / KSL", "Mathematics", "Physical Education", "Community Service Learning", "Literature in English", "Fasihi ya Kiswahili", "Sign Language", "Arabic", "French", "German", "Mandarin Chinese", "Indigenous Languages", "History & Citizenship", "Geography", "Christian Religious Education", "Islamic Religious Education", "Hindu Religious Education", "Business Studies", "Music & Dance", "Theatre & Film", "Fine Arts", "Sports & Recreation", "Physics", "Chemistry", "Biology", "General Science", "Agriculture", "Computer Studies", "Home Science", "Aviation", "Building & Construction", "Electricity", "Metalwork", "Power Mechanics", "Woodwork", "Media Technology", "Marine & Fisheries Technology"], "11": ["English", "Kiswahili / KSL", "Mathematics", "Physical Education", "Community Service Learning", "Literature in English", "Fasihi ya Kiswahili", "Sign Language", "Arabic", "French", "German", "Mandarin Chinese", "Indigenous Languages", "History & Citizenship", "Geography", "Christian Religious Education", "Islamic Religious Education", "Hindu Religious Education", "Business Studies", "Music & Dance", "Theatre & Film", "Fine Arts", "Sports & Recreation", "Physics", "Chemistry", "Biology", "General Science", "Agriculture", "Computer Studies", "Home Science", "Aviation", "Building & Construction", "Electricity", "Metalwork", "Power Mechanics", "Woodwork", "Media Technology", "Marine & Fisheries Technology"], "12": ["English", "Kiswahili / KSL", "Mathematics", "Physical Education", "Community Service Learning", "Literature in English", "Fasihi ya Kiswahili", "Sign Language", "Arabic", "French", "German", "Mandarin Chinese", "Indigenous Languages", "History & Citizenship", "Geography", "Christian Religious Education", "Islamic Religious Education", "Hindu Religious Education", "Business Studies", "Music & Dance", "Theatre & Film", "Fine Arts", "Sports & Recreation", "Physics", "Chemistry", "Biology", "General Science", "Agriculture", "Computer Studies", "Home Science", "Aviation", "Building & Construction", "Electricity", "Metalwork", "Power Mechanics", "Woodwork", "Media Technology", "Marine & Fisheries Technology"]};
 
 let state = {
   tab:0,
@@ -661,11 +730,13 @@ let state = {
   classSeq:0,
   classes:[],
   accent:'#BF8A2E',
-  tier:'trial',
+  tier:'termly',
   schoolCode:'', schoolCodeInput:'', schoolLinking:false, schoolSyncing:false, trialStartedAt:'',
   currentUserName:'',
   admins:[{name:'',isIct:false},{name:'',isIct:false},{name:'',isIct:false}],
   teacherAccounts:[], newTeacherName:'', newTeacherUsername:'', newTeacherPassword:'',
+  teachingRows:[], teachingReady:false, teachingLoading:false, teachingError:'',
+  familyLinks:[], familyLinksReady:false, familyLinksLoading:false, familyLinksError:'',
   paymentRef:'', paymentProcessing:false, showTeacherPasswords:false,
   lp:{grade:'7', subject:CBC_SUBJECTS['7'][0], topic:'', duration:'40 minutes', output:'', loading:false},
   nb:{input:'', output:'', loading:false, sources:[], newLink:'', extracting:false},
@@ -676,7 +747,7 @@ let state = {
   assessment:{selectedClassId:null, subjects:[], newSubject:'', selectedSubject:'', newColumn:'',
     columns:['Opener Exam','Midterm Exam','End Term Exam'],
     maxScores:{'Opener Exam':'100','Midterm Exam':'100','End Term Exam':'100'},
-    scores:{}, loadAttempted:false, loading:false, syncing:false,
+    scores:{}, markVersions:{}, audit:[], loadAttempted:false, loading:false, syncing:false,
     reportTerm:'', reportYear:'', reportPreviewSi:'', reportGenerating:false},
   tt:{
     colHeaders: Array.from({length:15},(_,i)=>'Period '+(i+1)),
@@ -714,11 +785,13 @@ function render(){
   root.innerHTML = `
     <div class="app">
       ${renderTabs()}
-      <main class="page">${renderPage()}${state.tab===8?'<div class="panel"><b>Backup</b><p><button class="btn small" id="ofBackup">Download backup</button> Restore: <input type="file" id="ofRestore" accept=".json"></p></div>':''}</main>
+      <main class="page">${window.astraRole==='admin' && window.astraPlan?.active && window.astraPlan.daysRemaining<=7?`<div class="panel" style="margin-top:0;border-color:#b84b32;"><b>Subscription expires in ${window.astraPlan.daysRemaining} day${window.astraPlan.daysRemaining===1?'':'s'}.</b> Renew in <a href="#" data-goto="7">Pricing</a>.</div>`:''}${renderPage()}${state.tab===8 && window.astraRole==='admin'?'<div class="panel"><b>Backup</b><p><button class="btn small" id="ofBackup">Download backup</button> Restore: <input type="file" id="ofRestore" accept=".json"></p></div>':''}</main>
     </div>
   `;
   attachHandlers();
   attachOffice();
+  levelTools();
+  accessTools();
   if(state.tab>=9 || state.tab===6) loadOffice();
   if(state.tab===4 && !state.rv.loadAttempted){
     state.rv.loadAttempted = true;
@@ -731,6 +804,22 @@ function render(){
   if(state.tab===6 && !state.assessment.loadAttempted){
     state.assessment.loadAttempted = true;
     loadSharedAssessment();
+  }
+  if(state.tab==='teaching' && !state.teachingReady && !state.teachingLoading){
+    state.teachingLoading=true;
+    window.astraTeaching({op:'get'}).then(data=>{
+      state.teachingRows=data.assignments||[];
+      window.astraTeachingAssignments=state.teachingRows;
+    }).catch(error=>{ state.teachingError=error.message; }).finally(()=>{
+      state.teachingLoading=false; state.teachingReady=true; render();
+    });
+  }
+  if(state.tab==='families' && !state.familyLinksReady && !state.familyLinksLoading){
+    state.familyLinksLoading=true;
+    window.astraParentLinks({op:'list'}).then(data=>{ state.familyLinks=data.links||[]; })
+      .catch(error=>{ state.familyLinksError=error.message; }).finally(()=>{
+        state.familyLinksLoading=false; state.familyLinksReady=true; render();
+      });
   }
 
   if(activeId){
@@ -758,6 +847,8 @@ function renderTabs(){
           <span class="num">${String(i+1).padStart(2,'0')}</span>${l}
         </button>
       `).join('')}
+      ${window.astraRole==='teacher'?`<button class="tab ${state.tab==='teaching'?'active':''}" data-tab="teaching">My subjects & classes</button>`:''}
+      ${window.astraRole==='admin'?`<button class="tab ${state.tab==='families'?'active':''}" data-tab="families">Parent-child links</button>`:''}
       <div class="lang-mini">
         <select id="langMini">
           <option value="en" ${state.lang==='en'?'selected':''}>English</option>
@@ -770,6 +861,11 @@ function renderTabs(){
 }
 
 function renderPage(){
+  if(window.astraPlan && !window.astraPlan.active && state.tab!==7){
+    return `<div class="panel"><h2>Subscription inactive</h2><p>${window.astraRole==='admin'?'Paid features are suspended. Renew your plan to restore access; school records are retained.':'Contact your school administrator to renew the subscription. School records are retained.'}</p>${window.astraRole==='admin'?'<button class="btn" data-goto="7">Renew subscription</button>':''}</div>`;
+  }
+  if(state.tab==='teaching') return window.astraRole==='teacher' ? renderTeachingSettings() : '<div class="panel">For teachers only.</div>';
+  if(state.tab==='families') return window.astraRole==='admin' ? renderFamilySettings() : '<div class="panel">For the principal only.</div>';
   switch(state.tab){
     case 0: return renderDashboard();
     case 1: return renderLessonPlanner();
@@ -778,8 +874,8 @@ function renderPage(){
     case 4: return renderRevision();
     case 5: return renderClassRegister();
     case 6: return renderAssessment();
-    case 7: return renderPricing();
-    case 8: return renderSettings();
+    case 7: return window.astraRole==='admin' ? renderPricing() : '<div class="panel">For the principal only.</div>';
+    case 8: return window.astraRole==='admin' ? renderSettings() : '<div class="panel">Settings are for the principal only.</div>';
     case 9: case 10: case 11: case 12: return renderOffice();
     default: return '';
   }
@@ -810,7 +906,7 @@ function renderDashboard(){
 }
 
 function renderLessonPlanner(){
-  const grades = Object.keys(CBC_SUBJECTS);
+  const grades = pickGrades(state.lp);
   const subjects = CBC_SUBJECTS[state.lp.grade];
   return `
     <div class="section-head">
@@ -978,18 +1074,9 @@ function scorePercent(value, maxVal){
 
 function gradeFromMean(pct){
   if(pct===null || isNaN(pct)) return '—';
-  if(pct>=80) return 'A';
-  if(pct>=75) return 'A-';
-  if(pct>=70) return 'B+';
-  if(pct>=65) return 'B';
-  if(pct>=60) return 'B-';
-  if(pct>=55) return 'C+';
-  if(pct>=50) return 'C';
-  if(pct>=45) return 'C-';
-  if(pct>=40) return 'D+';
-  if(pct>=35) return 'D';
-  if(pct>=30) return 'D-';
-  return 'E';
+  const std=[['EE1',90],['EE2',75],['ME1',58],['ME2',41],['AE1',31],['AE2',21],['BE1',11],['BE2',0]].map(([grade,min])=>({grade,min}));
+  if(!(office.gradeScale||[]).some(b=>/^(EE|ME|AE|BE)/i.test(b.grade))) office.gradeScale=std;
+  return [...office.gradeScale].sort((a,b)=>b.min-a.min).find(b=>pct>=b.min)?.grade || 'BE2';
 }
 
 async function generateReportFormsPDF(){
@@ -1031,8 +1118,11 @@ async function generateReportFormsPDF(){
       if(idx>0) doc.addPage();
       let y = 56;
       doc.setFont('helvetica','bold'); doc.setFontSize(16);
-      doc.text(state.school || 'Astra Reads', marginX, y); y += 20;
-      if(state.motto){ doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.text(state.motto, marginX, y); y += 16; }
+      doc.text(state.school || 'Astra Reads', pageWidth/2, y, {align:'center'}); y += 10;
+      y = pdfLogo(doc, pageWidth/2, y);
+      doc.setFont('helvetica','italic'); doc.setFontSize(10); y += 10;
+      doc.text(state.motto || '', pageWidth/2, y, {align:'center'}); y += 18;
+      doc.setFont('helvetica','bold'); doc.setFontSize(13);
       doc.setFont('helvetica','bold'); doc.setFontSize(13);
       doc.text(t('asReportCardTitle'), marginX, y); y += 4;
       doc.setDrawColor(180); doc.line(marginX, y, pageWidth-marginX, y); y += 20;
@@ -1073,20 +1163,12 @@ async function generateReportFormsPDF(){
           const lines = doc.splitTextToSize(w+': '+(x||'-'), pageWidth-2*marginX);
           doc.text(lines, marginX, y); y += 14*lines.length+6;
         });
-        if(office.sign) doc.addImage(office.sign, pageWidth-marginX-180, y, 120, 36);
-        if(office.stamp) doc.addImage(office.stamp, pageWidth/2-35, y, 70, 70);
       }
-      y += 48;
-
-      doc.setDrawColor(120);
-      doc.line(marginX, y, marginX+200, y);
-      doc.line(pageWidth-marginX-200, y, pageWidth-marginX, y);
-      y += 12;
-      doc.setFontSize(9); doc.setTextColor(100);
-      doc.text(t('asReportSignature') + (cls.classTeacher ? ' ('+cls.classTeacher+')' : ''), marginX, y);
-      doc.text(t('asReportHeadSignature'), pageWidth-marginX-200, y);
-      doc.setTextColor(0);
+      if(y > 500){ doc.addPage(); y = 56; }
+      termGraph(doc, cls.id+':'+r.name, r.overall, marginX, y+6, pageWidth-2*marginX);
+      pdfSignOff(doc, marginX, pageWidth, t('asReportSignature') + (cls.classTeacher ? ' ('+cls.classTeacher+')' : ''));
     });
+    if(window.astraRole==='admin') saveOffice('updated termly progress records');
 
     const filename = `${(state.school||'Astra Reads')} - ${cls.name||'Class'} - Report Forms.pdf`.replace(/[\\/:*?"<>|]/g,'');
     doc.save(filename);
@@ -1112,7 +1194,7 @@ function computeSchoolMean(){
 }
 
 function renderRevision(){
-  const grades = Object.keys(CBC_SUBJECTS);
+  const grades = pickGrades(state.rv);
   const subjects = CBC_SUBJECTS[state.rv.grade];
   return `
     <div class="section-head">
@@ -1355,7 +1437,14 @@ function renderClassRegister(){
 }
 
 function renderAssessment(){
-  if(!state.classes.length){
+  const assignments=window.astraRole==='teacher'?(window.astraTeachingAssignments||[]):null;
+  const classes=assignments
+    ? state.classes.filter(cls=>assignments.some(item=>item.classId===cls.id&&item.subjects.length))
+    : state.classes;
+  if(assignments && !classes.length){
+    return `<div class="section-head"><div class="eyebrow">06 · Assessment Sheet / Progressive Record</div><h2>${t('asTitle')}</h2></div><div class="panel"><p>No teaching assignments are configured yet.</p><button class="btn small" data-tab="teaching">Set up my subjects and classes</button></div>`;
+  }
+  if(!classes.length){
     return `
       <div class="section-head">
         <div class="eyebrow">06 · Assessment Sheet / Progressive Record</div>
@@ -1367,13 +1456,16 @@ function renderAssessment(){
       </div>
     `;
   }
-  if(!state.assessment.selectedClassId || !state.classes.find(c=>c.id===state.assessment.selectedClassId)){
-    state.assessment.selectedClassId = state.classes[0].id;
+  if(!state.assessment.selectedClassId || !classes.find(c=>c.id===state.assessment.selectedClassId)){
+    state.assessment.selectedClassId = classes[0].id;
   }
-  const cls = state.classes.find(c=>c.id===state.assessment.selectedClassId);
+  const cls = classes.find(c=>c.id===state.assessment.selectedClassId);
   const students = classStudents(cls);
   const cols = state.assessment.columns;
-  const subjects = state.assessment.subjects;
+  const assignedSubjects=assignments?.find(item=>item.classId===cls.id)?.subjects;
+  const subjects = assignedSubjects
+    ? state.assessment.subjects.filter(subject=>assignedSubjects.includes(subject))
+    : state.assessment.subjects;
   if(subjects.length && (!state.assessment.selectedSubject || !subjects.includes(state.assessment.selectedSubject))){
     state.assessment.selectedSubject = subjects[0];
   }
@@ -1437,7 +1529,7 @@ function renderAssessment(){
         <div class="field">
           <label>${t('asSelectClass')}</label>
           <select id="asClassSelect">
-            ${state.classes.map((c,i)=>`<option value="${c.id}" ${c.id===state.assessment.selectedClassId?'selected':''}>${escapeHtml(c.name) || 'Class '+(i+1)}</option>`).join('')}
+            ${classes.map((c,i)=>`<option value="${c.id}" ${c.id===state.assessment.selectedClassId?'selected':''}>${escapeHtml(classDisplayName(c)) || 'Class '+(i+1)}</option>`).join('')}
           </select>
         </div>
         <div class="field">
@@ -1576,6 +1668,17 @@ function renderAssessment(){
         </div>
       </div>
 
+      ${window.astraRole==='admin'?`
+        <div class="panel">
+          <h3 style="font-size:17px;color:var(--green-dark);margin-bottom:6px;">Marks change history</h3>
+          <button class="btn ghost small" id="asAuditRefreshBtn" type="button">Refresh history</button>
+          ${state.assessment.audit.length?state.assessment.audit.map(a=>{
+            const cls=state.classes.find(c=>c.id===a.class_id), learner=a.learner_index===null?null:classStudents(cls)[a.learner_index];
+            const oldValue=a.old_value===null?'—':a.old_value, newValue=a.new_value===null?'cleared':a.new_value;
+            return `<p class="footnote">${new Date(a.changed_at).toLocaleString()} · ${escapeHtml(a.actor)} · ${escapeHtml(cls?.name||a.class_id)} · ${escapeHtml(learner||'Removed learner')} · ${escapeHtml(a.subject)} / ${escapeHtml(a.assessment)}: ${escapeHtml(oldValue)} → ${escapeHtml(newValue)}</p>`;
+          }).join(''):'<p class="footnote">No mark changes have been recorded yet.</p>'}
+        </div>`:''}
+
       <div class="panel">
         <h3 style="font-size:17px;color:var(--green-dark);margin-bottom:6px;">${t('asReportTitle')}</h3>
         <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin:0 0 16px 0;">${t('asReportBody')}</p>
@@ -1649,40 +1752,19 @@ function renderAssessment(){
 
 function renderPricing(){
   const tiers = [
-    {id:'trial', name:'Free trial', amount:'KES 0', suffix:'', body:'30-day trial for a school using Astra Reads for the first time.'},
-    {id:'monthly', name:'School termly', amount:'KES 2,000', suffix:' / term', body:'Termly access to the Astra Reads school features.'}
+    {id:'monthly', name:'Monthly plan', amount:'KES 1,000', suffix:' / month'},
+    {id:'termly', name:'Termly plan', amount:'KES 3,000', suffix:' / term'}
   ];
-  const daysLeft = trialDaysRemaining();
   return `
-    <div class="section-head">
-      <div class="eyebrow">07 · Pricing</div>
-      <h2>${t('prTitle')}</h2>
-      <p>Choose one of the two available school plans.</p>
+    <div class="section-head"><div class="eyebrow">07 · Pricing</div><h2>${t('prTitle')}</h2><p>Choose a plan, then pay by M-Pesa to <b>0703619757</b>.</p></div>
+    ${window.astraPlan?`<div class="panel"><b>${window.astraPlan.active?'Subscription active':'Subscription inactive'}</b>${window.astraPlan.plan?` · ${escapeHtml(window.astraPlan.plan)} plan`:''}${window.astraPlan.expiresAt?`<p>Expires ${new Date(window.astraPlan.expiresAt).toLocaleString()} · ${window.astraPlan.daysRemaining} day${window.astraPlan.daysRemaining===1?'':'s'} remaining</p>`:'<p>No active subscription. Subscribe to restore paid access.</p>'}</div>`:''}
+    <div class="pricing-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:760px;">
+      ${tiers.map(p=>`<div class="price-card ${state.tier===p.id?'selected':''}"><div class="tier">${p.name}</div>
+        <div class="amount">${p.amount}<span style="font-size:13px;font-weight:400;">${p.suffix}</span></div>
+        <p style="font-size:12.5px;line-height:1.6;">Access to the Astra Reads school features.</p>
+        <button class="btn ${state.tier===p.id?'':'ghost'} small" data-tier="${p.id}">${state.tier===p.id?'✓ Selected':'Select plan'}</button></div>`).join('')}
     </div>
-    <div class="panel" style="max-width:640px;background:${daysLeft!==null && daysLeft>0 ? 'var(--green-dark)' : 'var(--paper-2)'};border-color:var(--green-dark);">
-      ${!state.schoolCode || daysLeft===null ? `
-        <p style="color:var(--ink-soft);font-size:13px;line-height:1.6;margin:0;">Link your school in Settings to start its one-time 30-day free trial.</p>
-      ` : daysLeft>0 ? `
-        <p style="color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">${escapeHtml(state.school||'Your school')}</p>
-        <p style="color:var(--paper);font-size:28px;font-weight:700;">${daysLeft} <span style="font-size:14px;font-weight:400;">free trial days remaining</span></p>
-      ` : `
-        <p style="color:var(--ink);font-size:13px;line-height:1.6;margin:0;font-weight:600;">Your school's free trial has ended. Select the termly plan to continue.</p>
-      `}
-    </div>
-    <div class="pricing-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-top:20px;">
-      ${tiers.map(tier=>`
-        <div class="price-card ${state.tier===tier.id?'selected':''}">
-          <div class="tier">${tier.name}</div>
-          <div class="amount">${tier.amount}<span style="font-size:13px;font-weight:400;">${tier.suffix}</span></div>
-          <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin:0;">${tier.body}</p>
-          <button class="btn ${state.tier===tier.id?'':'ghost'} small" data-tier="${tier.id}" style="margin-top:auto;">
-            ${state.tier===tier.id? '✓ Selected' : 'Select plan'}
-          </button>
-        </div>
-      `).join('')}
-    </div>
-    <p class="footnote" style="max-width:760px;">Prototype note: selecting a plan changes the displayed selection only. Live M-Pesa/card billing, subscription verification and automatic account activation are not connected.</p>
-  `;
+    <p style="margin-top:16px"><button class="btn" onclick="window.astraPay()">I have paid: enter M-Pesa code</button></p><p class="footnote">A renewal extends the current expiry date, or starts immediately if the previous plan has expired. Your school records are retained.</p>`;
 }
 
 function renderSettings(){
@@ -1871,6 +1953,10 @@ function renderClassLists(){
           </div>
           <button class="btn ghost small" type="button" data-remove-class="${cls.id}">${t('stRemoveClass')}</button>
         </div>
+        <div class="field">
+          <label>Stream (optional)</label>
+          <input type="text" class="classStreamInput" data-class-id="${cls.id}" placeholder="e.g. East" value="${escapeHtml(cls.stream||'')}">
+        </div>
         <div class="field" style="margin-bottom:0;">
           <label>${t('stClassStudents')}</label>
           <textarea class="classStudentsInput" data-class-id="${cls.id}" rows="4">${escapeHtml(cls.studentsText)}</textarea>
@@ -1881,11 +1967,51 @@ function renderClassLists(){
   }).join('');
 }
 
+function classDisplayName(cls){
+  return [cls?.name,cls?.stream].map(value=>String(value||'').trim()).filter(Boolean).join(' — ') || 'Class';
+}
+
+function renderTeachingSettings(){
+  const rows=state.teachingRows;
+  return `<div class="section-head"><div class="eyebrow">Teacher menu</div><h2>My subjects & classes</h2><p>Choose the class or stream you teach, list your subjects, and mark classes where you are the class teacher. These settings are encrypted and used to limit mark entry to your assignments.</p></div>
+    ${state.teachingLoading?'<div class="panel">Loading your assignments…</div>':''}
+    ${state.teachingError?`<div class="panel" role="alert">${escapeHtml(state.teachingError)}</div>`:''}
+    <div class="panel" style="max-width:760px">
+      ${state.classes.length?rows.map((row,index)=>`<div class="class-card teacher-assignment" data-assignment="${index}">
+        <div class="row"><div class="field"><label>Class / stream</label><select class="teachingClass" data-row="${index}">${state.classes.map(cls=>`<option value="${escapeHtml(cls.id)}" ${row.classId===cls.id?'selected':''}>${escapeHtml(classDisplayName(cls))}</option>`).join('')}</select></div>
+        <div class="field"><label>Subjects (comma-separated)</label><input class="teachingSubjects" data-row="${index}" value="${escapeHtml((row.subjects||[]).join(', '))}" placeholder="e.g. Mathematics, English"></div></div>
+        <label><input type="checkbox" class="teachingClassTeacher" data-row="${index}" ${row.isClassTeacher?'checked':''}> I am the class teacher for this class</label>
+        <button class="btn ghost small" type="button" data-remove-assignment="${index}">Remove class</button>
+      </div>`).join(''):'<p class="footnote">Add classes and streams in school settings before creating teaching assignments.</p>'}
+      <button class="btn ghost small" type="button" id="addTeachingRow" ${!state.classes.length?'disabled':''}>Add class assignment</button>
+      <button class="btn small" type="button" id="saveTeachingAssignments" ${!state.classes.length?'disabled':''}>Save assignments</button>
+      <p class="footnote">A class can have only one teacher designated as its class teacher. Subject assignments are checked by the server before marks can be saved.</p>
+    </div>`;
+}
+
+function renderFamilySettings(){
+  const parents=(window.astraMembers||[]).filter(member=>member.role==='parent');
+  const learnerOptions=state.classes.map(cls=>{
+    const learners=classStudents(cls);
+    return `<optgroup label="${escapeHtml(classDisplayName(cls))}">${learners.map((name,index)=>`<option value="${escapeHtml(cls.id)}::${index}">${escapeHtml(name)} · ${index+1}</option>`).join('')}</optgroup>`;
+  }).join('');
+  return `<div class="section-head"><div class="eyebrow">Administrator</div><h2>Parent-child links</h2><p>Link a parent account to each learner and record the admission number. Only the linked parent can read that learner's records.</p></div>
+    ${state.familyLinksLoading?'<div class="panel">Loading parent links…</div>':''}
+    ${state.familyLinksError?`<div class="panel" role="alert">${escapeHtml(state.familyLinksError)}</div>`:''}
+    <div class="panel" style="max-width:760px"><form id="familyLinkForm">
+      <div class="field"><label>Parent account</label><select name="parentLogin" required><option value="">Select parent</option>${parents.map(parent=>`<option value="${escapeHtml(parent.login)}">${escapeHtml(parent.name)} (${escapeHtml(parent.login)})</option>`).join('')}</select></div>
+      <div class="field"><label>Learner</label><select name="learner" required><option value="">Select learner</option>${learnerOptions}</select></div>
+      <div class="field"><label>Admission number</label><input name="admissionNumber" required maxlength="60" autocomplete="off"></div>
+      <button class="btn small" type="submit" ${!parents.length||!state.classes.length?'disabled':''}>Link learner to parent</button>
+    </form></div>
+    <div class="panel" style="max-width:900px"><h3>Current links</h3>${state.familyLinks.length?`<div style="overflow:auto"><table class="timetable" style="width:100%"><thead><tr><th>Parent</th><th>Learner</th><th>Admission number</th><th>Class / stream</th><th></th></tr></thead><tbody>${state.familyLinks.map(link=>`<tr><td>${escapeHtml(link.parentName)}<br>${escapeHtml(link.parentLogin)}</td><td>${escapeHtml(link.learnerName)}</td><td>${escapeHtml(link.admissionNumber)}</td><td>${escapeHtml(classDisplayName({name:link.className,stream:link.stream}))}</td><td><button class="btn ghost small" data-unlink-parent="${escapeHtml(link.parentLogin)}" data-unlink-learner="${escapeHtml(link.learnerId)}">Unlink</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="footnote">No parent-child links yet.</p>'}</div>`;
+}
+
 /* ---------- handlers ---------- */
 
 function attachHandlers(){
   document.querySelectorAll('[data-tab]').forEach(el=>{
-    el.addEventListener('click', ()=>{ state.tab = parseInt(el.dataset.tab); render(); });
+    el.addEventListener('click', ()=>{ state.tab = ['teaching','families'].includes(el.dataset.tab) ? el.dataset.tab : parseInt(el.dataset.tab); render(); });
   });
   document.querySelectorAll('[data-goto]').forEach(el=>{
     el.addEventListener('click', (e)=>{ e.preventDefault(); state.tab = parseInt(el.dataset.goto); render(); });
@@ -1966,7 +2092,7 @@ function attachHandlers(){
   const stAddClassBtn = document.getElementById('stAddClassBtn');
   if(stAddClassBtn) stAddClassBtn.addEventListener('click', ()=>{
     state.classSeq += 1;
-    state.classes.push({ id:'c'+state.classSeq, name:'', studentsText:'', classTeacher:'' });
+    state.classes.push({ id:'c'+state.classSeq, name:'', stream:'', studentsText:'', classTeacher:'' });
     render();
     if(state.schoolCode) saveSchoolProfileToShared();
   });
@@ -1974,6 +2100,13 @@ function attachHandlers(){
     el.addEventListener('input', e=>{
       const cls = state.classes.find(c=>c.id===el.dataset.classId);
       if(cls) cls.name = e.target.value;
+    });
+    document.querySelectorAll('.classStreamInput').forEach(el=>{
+      el.addEventListener('input', e=>{
+        const cls = state.classes.find(c=>c.id===el.dataset.classId);
+        if(cls) cls.stream = e.target.value;
+      });
+      el.addEventListener('change', ()=>{ if(state.schoolCode) saveSchoolProfileToShared(); });
     });
     el.addEventListener('change', ()=>{ if(state.schoolCode) saveSchoolProfileToShared(); });
   });
@@ -1990,6 +2123,59 @@ function attachHandlers(){
       render();
       if(state.schoolCode) saveSchoolProfileToShared();
     });
+
+    const addTeachingRow=document.getElementById('addTeachingRow');
+    if(addTeachingRow) addTeachingRow.addEventListener('click',()=>{
+      const cls=state.classes[0];
+      if(cls) state.teachingRows.push({classId:cls.id,subjects:[],isClassTeacher:false});
+      render();
+    });
+    document.querySelectorAll('[data-remove-assignment]').forEach(button=>button.addEventListener('click',()=>{
+      state.teachingRows.splice(Number(button.dataset.removeAssignment),1);
+      render();
+    }));
+    document.querySelectorAll('.teachingClass').forEach(input=>input.addEventListener('change',()=>{
+      const row=state.teachingRows[Number(input.dataset.row)];
+      if(row) row.classId=input.value;
+    }));
+    document.querySelectorAll('.teachingSubjects').forEach(input=>input.addEventListener('input',()=>{
+      const row=state.teachingRows[Number(input.dataset.row)];
+      if(row) row.subjects=input.value.split(',').map(subject=>subject.trim()).filter(Boolean);
+    }));
+    document.querySelectorAll('.teachingClassTeacher').forEach(input=>input.addEventListener('change',()=>{
+      const row=state.teachingRows[Number(input.dataset.row)];
+      if(row) row.isClassTeacher=input.checked;
+    }));
+    const saveTeaching=document.getElementById('saveTeachingAssignments');
+    if(saveTeaching) saveTeaching.addEventListener('click',guard(async()=>{
+      const result=await window.astraTeaching({op:'save',assignments:state.teachingRows});
+      state.teachingRows=result.assignments;
+      window.astraTeachingAssignments=result.assignments;
+      render();
+      alert('Teaching assignments saved.');
+    }));
+
+    const familyLinkForm=document.getElementById('familyLinkForm');
+    if(familyLinkForm) familyLinkForm.addEventListener('submit',guard(async event=>{
+      event.preventDefault();
+      const values=Object.fromEntries(new FormData(familyLinkForm));
+      const [classId,position]=String(values.learner).split('::');
+      const result=await window.astraParentLinks({
+        op:'link',parentLogin:values.parentLogin,classId,position:Number(position),
+        admissionNumber:values.admissionNumber
+      });
+      state.familyLinks=result.links;
+      familyLinkForm.reset();
+      render();
+    }));
+    document.querySelectorAll('[data-unlink-learner]').forEach(button=>button.addEventListener('click',guard(async()=>{
+      if(!confirm('Remove this parent-child link?')) return;
+      const result=await window.astraParentLinks({
+        op:'unlink',parentLogin:button.dataset.unlinkParent,learnerId:button.dataset.unlinkLearner
+      });
+      state.familyLinks=result.links;
+      render();
+    })));
   });
 
   document.querySelectorAll('.swatch').forEach(el=>{
@@ -2232,6 +2418,8 @@ function attachHandlers(){
   });
   const asRefreshBtn = document.getElementById('asRefreshBtn');
   if(asRefreshBtn) asRefreshBtn.addEventListener('click', loadSharedAssessment);
+  const asAuditRefreshBtn = document.getElementById('asAuditRefreshBtn');
+  if(asAuditRefreshBtn) asAuditRefreshBtn.addEventListener('click', loadMarksAudit);
   document.querySelectorAll('.asScoreInput').forEach(el=>{
     el.addEventListener('input', e=>{
       const classId = state.assessment.selectedClassId;
@@ -2524,8 +2712,8 @@ async function createSchoolLink(){
   state.schoolLinking = true; render();
   try{
     const code = generateSchoolCode();
-    state.trialStartedAt = new Date().toISOString(); // first time this school has ever linked — starts its one-time free trial
-    state.tier = 'trial';
+    state.trialStartedAt = ''; // first time this school has ever linked — starts its one-time free trial
+    state.tier = 'termly';
     await saveSchoolProfileToShared(code);
     state.schoolCode = code;
   }catch(err){
@@ -2636,19 +2824,41 @@ async function loadSharedAssessment(){
       state.assessment.columns = data.columns || state.assessment.columns;
       state.assessment.maxScores = data.maxScores || state.assessment.maxScores;
       state.assessment.scores = data.scores || state.assessment.scores;
+      state.assessment.markVersions = data.markVersions || {};
     }
-  }catch(err){ /* nothing shared yet */ }
+    if(window.astraRole==='admin') await loadMarksAudit(false);
+  }catch(err){ alert('Could not load assessment data: '+err.message); }
   state.assessment.loading = false; render();
 }
 
 async function saveSharedAssessment(){
   if(!state.schoolCode || !window.storage) return;
   try{
-    await window.storage.set('school:' + state.schoolCode + ':assessment', JSON.stringify({
+    const saved=await window.storage.set('school:' + state.schoolCode + ':assessment', JSON.stringify({
       subjects: state.assessment.subjects, columns: state.assessment.columns,
-      maxScores: state.assessment.maxScores, scores: state.assessment.scores
+      maxScores: state.assessment.maxScores, scores: state.assessment.scores,
+      markVersions: state.assessment.markVersions
     }), true);
-  }catch(err){ /* best effort */ }
+    const canonical=JSON.parse(saved.value);
+    state.assessment.subjects=canonical.subjects||state.assessment.subjects;
+    state.assessment.columns=canonical.columns||state.assessment.columns;
+    state.assessment.maxScores=canonical.maxScores||state.assessment.maxScores;
+    state.assessment.scores=canonical.scores||state.assessment.scores;
+    state.assessment.markVersions=canonical.markVersions||{};
+    if(window.astraRole==='admin') await loadMarksAudit(false);
+    render();
+  }catch(err){
+    alert('Assessment changes were not saved: '+err.message+' Pull latest before retrying.');
+  }
+}
+
+async function loadMarksAudit(shouldRender=true){
+  if(window.astraRole!=='admin') return;
+  try{
+    const result=await window.astraAudit();
+    state.assessment.audit=result.entries||[];
+  }catch(err){ alert('Could not load the marks change history: '+err.message); }
+  if(shouldRender) render();
 }
 
 function leaveSchoolLink(){
@@ -2731,11 +2941,11 @@ async function deleteRevisionUpload(id){
 
 
 /* ---- School office: fees, messages, remarks & stamp, online classes ---- */
-const office = {bank:'', fees:{}, posts:[], lessons:[], remarks:{}, stamp:'', sign:'', audit:[], cls:'', loaded:'', gradeScale:[{grade:'A',min:80},{grade:'A-',min:75},{grade:'B+',min:70},{grade:'B',min:65},{grade:'B-',min:60},{grade:'C+',min:55},{grade:'C',min:50},{grade:'C-',min:45},{grade:'D+',min:40},{grade:'D',min:35},{grade:'D-',min:30},{grade:'E',min:0}], teacherRemarkTemplate:'', principalRemarkTemplate:''};
+const office = {bank:'', fees:{}, posts:[], lessons:[], remarks:{}, stamp:'', sign:'', audit:[], cls:'', loaded:'', gradeScale:[{grade:'EE1',min:90},{grade:'EE2',min:75},{grade:'ME1',min:58},{grade:'ME2',min:41},{grade:'AE1',min:31},{grade:'AE2',min:21},{grade:'BE1',min:11},{grade:'BE2',min:0}], teacherRemarkTemplate:'', principalRemarkTemplate:''};
 const OFFICE_TABS = ['Fees','Messages','Remarks & Stamp','Online Classes'];
 const esc = v => escapeHtml(v||'');
 const who = () => state.currentUserName.trim() || 'Unnamed user';
-const canApprove = () => state.admins.some(a=>a.name.trim()) && isCurrentUserAdmin();
+const canApprove = () => window.astraRole==='admin';
 const canEditSchoolSettings = () => !!state.currentUserName.trim();
 async function saveOffice(action){
   if(action) office.audit.unshift(new Date().toLocaleString()+' · '+who()+' · '+action);
@@ -2786,6 +2996,8 @@ function renderStructure(){
     + (pub ? `<h4>Published ${esc(pub.at)}</h4>${table(pub.items)}${pub.doc?fileLinks([pub.doc]):''}` : '<p>Nothing published yet.</p>') + '</div>';
 }
 function renderOffice(){
+  if(state.tab===9 && window.astraRole!=='admin') return '<div class="panel">For the principal only.</div>';
+  gradeFromMean(0); // replaces any old A–E scale
   const n = state.tab-9, head = `<div class="section-head"><h2>${OFFICE_TABS[n]}</h2></div>`;
   const panel = h => `<div class="panel" style="margin-bottom:18px;overflow-x:auto">${h}</div>`;
   if(n===0 && !state.classes.length) return head+renderStructure()+panel('Learner billing and statements appear here once you add a class and learners in Settings.');
@@ -2797,7 +3009,7 @@ function renderOffice(){
       <div style="margin-top:12px"><input class="ofBy" id="ofBy${i}" placeholder="Your name"> <select id="ofRole${i}"><option>Parent</option><option>Teacher</option><option>Principal</option></select><textarea id="ofReply${i}" rows="2" style="width:100%;margin:8px 0" placeholder="Write a reply"></textarea><label>Attach files <input type="file" multiple id="ofR${i}f" accept="${ACCEPT}"></label> <label>Add pictures <input type="file" multiple id="ofR${i}p" accept=".jpg,.jpeg,.png"></label> <button class="btn small" data-reply="${i}">Send reply</button></div>`)).join('');
   if(n===3) return head+panel(`<p>Create the meeting in Google Meet or Zoom, then paste its link here.</p><input id="ofTitle" placeholder="Lesson title"> <input id="ofWhen" type="datetime-local"> <input id="ofLink" placeholder="https://meet.google.com/..."> <button class="btn" id="ofAddLesson">Schedule class</button>`)
     + office.lessons.map(l=>panel(`<b>${esc(l.title)}</b> · ${esc(l.when.replace('T',' '))}<p><a href="${esc(l.link)}" target="_blank" rel="noopener">Join class</a></p>${shareLink(l.title+' '+l.when.replace('T',' ')+' '+l.link)}`)).join('');
-  const boss = canApprove(), staff = canEditSchoolSettings();
+  const boss = canApprove(), staff = window.astraRole==='admin';
   const gradeText = (office.gradeScale||[]).map(b=>`${b.grade},${b.min}`).join('\\n');
   const globalSettings = panel(`<h3 style="margin-bottom:10px">School-wide settings</h3>
     <p style="font-size:12px;color:var(--ink-soft)">These settings can be edited here without selecting a class or learner. Changes apply across the linked school.</p>
@@ -2810,11 +3022,42 @@ function renderOffice(){
   return head+globalSettings+learnerRemarks+panel(`<b>Change history</b>${office.audit.slice(0,20).map(a=>`<div>${esc(a)}</div>`).join('')}`);
 }
 
+function pdfLogo(doc, mid, y){
+  if(!state.logo) return y;
+  try{ const i=doc.getImageProperties(state.logo), s=Math.min(60/i.width,60/i.height); doc.addImage(state.logo, mid-i.width*s/2, y, i.width*s, i.height*s); return y+i.height*s+4; }catch(e){ return y; }
+}
+function pdfSignOff(doc, x, width, teacherLabel){
+  const y=710, w=150;
+  doc.setDrawColor(120); doc.setFontSize(9); doc.setFont('helvetica','normal');
+  [[x,teacherLabel,null],[width/2-w/2,'School stamp',office.stamp],[width-x-w,"Principal's signature",office.sign]].forEach(([left,label,img])=>{
+    if(label===null) return;
+    doc.rect(left,y,w,78);
+    if(img){ const i=doc.getImageProperties(img), s=Math.min((w-10)/i.width,70/i.height); doc.addImage(img, left+(w-i.width*s)/2, y+4+(70-i.height*s)/2, i.width*s, i.height*s); }
+    doc.text(label, left, y+92);
+  });
+}
+// bar graph of the learner's mean for each term of the report year
+function termGraph(doc, key, mean, x, y, width){
+  const year=String(state.assessment.reportYear||new Date().getFullYear()), term=(String(state.assessment.reportTerm||'').match(/[123]/)||[])[0];
+  const all=office.history||(office.history={}), mine=all[key]||(all[key]={}), yr=mine[year]||(mine[year]={});
+  if(term && mean!==null) yr[term]=Math.round(mean*10)/10;
+  doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.text('Termly progress '+year+' (mean %)', x, y);
+  const base=y+100; doc.setDrawColor(120); doc.line(x, base, x+width, base);
+  doc.setFont('helvetica','normal'); doc.setFontSize(9);
+  ['1','2','3'].forEach((n,i)=>{ const mid=x+width*(i+0.5)/3, v=yr[n];
+    if(v!==undefined){ const bar=v*0.75; doc.setFillColor(59,20,102); doc.rect(mid-30, base-bar, 60, bar, 'F'); doc.text(v+'% '+gradeFromMean(v), mid, base-bar-4, {align:'center'}); }
+    else doc.text('No record', mid, base-6, {align:'center'});
+    doc.text('Term '+n, mid, base+12, {align:'center'}); });
+}
 function feePDF(title, name, lines){
   if(!window.jspdf){ alert('The PDF tool needs an internet connection.'); return; }
   const d = new window.jspdf.jsPDF({unit:'pt',format:'a4'});
-  d.text([state.school||'Astra Reads', title, 'Learner: '+name, '', ...lines], 48, 56);
-  if(office.stamp) d.addImage(office.stamp, 400, 40, 90, 90);
+  const width=d.internal.pageSize.getWidth();
+  d.text(state.school||'Astra Reads', width/2, 56, {align:'center'});
+  let y=pdfLogo(d, width/2, 66)+12;
+  d.setFontSize(10); d.text(state.motto||'', width/2, y, {align:'center'}); d.setFontSize(12);
+  d.text([title, 'Learner: '+name, '', ...lines], 48, y+28);
+  pdfSignOff(d, 48, width, null);
   d.save(title+' - '+name+'.pdf');
 }
 
@@ -2869,7 +3112,7 @@ function attachOffice(){
     const target=office.posts.find(p=>p.at===post.at && p.text===post.text) || post;
     (target.replies||(target.replies=[])).push({by,role,text,files,at:new Date().toLocaleString()});
     await saveOffice(by+' replied to a message'); render(); });
-  on('#ofAddLesson','click',()=>{ const l={title:val('ofTitle'),when:val('ofWhen'),link:val('ofLink')};
+  on('#ofAddLesson','click',()=>{ const l={title:val('ofTitle'),when:val('ofWhen'),link:val('ofLink'),access:window.lessonAccess()};
     if(!l.title || !/^https:\/\//.test(l.link)){ alert('Add a title and a link starting with https://'); return; }
     office.lessons.unshift(l); saveOffice('scheduled '+l.title); render(); });
   on('#ofSaveGradeScale','click',()=>{
@@ -2904,6 +3147,54 @@ function attachOffice(){
   on('#ofRestore','change',async el=>{ try{ const d=JSON.parse(await el.files[0].text());
       state.school=d.school; state.classes=d.classes; state.classSeq=d.classSeq; Object.assign(state.assessment,d.assessment); Object.assign(office,d.office); render();
     }catch(e){ alert('That file is not an Astra Reads backup.'); } });
+}
+
+
+const schoolGrades = () => Object.keys(CBC_SUBJECTS).filter(g => +g <= (office.topGrade||12));
+function pickGrades(s){ applySubjects(); const g=schoolGrades(); if(!g.includes(s.grade)){ s.grade=g[0]; s.subject=CBC_SUBJECTS[g[0]][0]; } return g; }
+
+const ALL_SUBJECTS = JSON.parse(JSON.stringify(CBC_SUBJECTS));
+const LEVELS = [['low','Grades 1–3',1],['up','Grades 4–6',4],['jr','Grades 7–9',7],['sr','Grades 10–12',10]];
+function applySubjects(){
+  for(const g in ALL_SUBJECTS){ const chosen=office.offered?.[LEVELS[g<4?0:g<7?1:g<10?2:3][0]];
+    const list=ALL_SUBJECTS[g].filter(s=>!chosen?.length || chosen.includes(s)); CBC_SUBJECTS[g]=list.length?list:ALL_SUBJECTS[g]; }
+  for(const s of [state.lp,state.rv]) if(!CBC_SUBJECTS[s.grade].includes(s.subject)) s.subject=CBC_SUBJECTS[s.grade][0];
+}
+function subjectChooser(main){
+  const box=document.createElement('div'); box.className='panel'; box.style.marginBottom='18px';
+  box.innerHTML='<b>Subjects our learners take</b>'+LEVELS.filter(l=>l[2]<=(office.topGrade||12)).map(([k,label,g])=>`<p><b>${label}</b><br>${ALL_SUBJECTS[g].map(s=>`<label style="display:inline-block;margin:4px 14px 4px 0"><input type="checkbox" data-level="${k}" value="${escapeHtml(s)}" ${!office.offered?.[k]?.length||office.offered[k].includes(s)?'checked':''}> ${escapeHtml(s)}</label>`).join('')}</p>`).join('')+'<button class="btn small">Save subjects</button>';
+  box.querySelector('button').onclick=()=>{ const o={...office.offered};
+    for(const [k,label] of LEVELS){ const all=[...box.querySelectorAll(`[data-level="${k}"]`)]; if(!all.length) continue;
+      o[k]=all.filter(x=>x.checked).map(x=>x.value); if(!o[k].length){ alert('Tick at least one subject for '+label); return; } }
+    office.offered=o; saveOffice('updated the subjects offered'); render(); alert('Subjects saved.'); };
+  main.appendChild(box);
+}
+
+const isHead = () => window.astraRole==='admin';
+window.lessonAccess = () => { const v=document.getElementById('ofAccess')?.value||'all'; return v==='list' ? document.getElementById('ofUsers').value.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean) : v; };
+function accessTools(){
+  const to=document.getElementById('ofTo');
+  if(to && !isHead()) to.innerHTML='<option>Principal</option>';
+  if(to && isHead()) (window.astraMembers||[]).filter(m=>m.role!=='admin').forEach(m=>to.add(new Option(m.name+' ('+m.role+')',m.login)));
+  const add=document.getElementById('ofAddLesson');
+  if(add) add.insertAdjacentHTML('beforebegin','<select id="ofAccess"><option value="all">All teachers and parents</option><option value="teachers">Teachers only</option><option value="parents">Parents only</option><option value="list">Only the usernames I type</option></select> <input id="ofUsers" placeholder="Usernames, separated by commas"> ');
+}
+function levelTools(){
+  applySubjects();
+  document.body.classList.toggle('not-principal', window.astraRole!=='admin');
+  const main=document.querySelector('main.page'); if(!main || ![6,8].includes(state.tab)) return;
+  const opts=list=>list.map(g=>`<option value="${g}" ${+g===(office.topGrade||12)?'selected':''}>Grade ${g}</option>`).join('');
+  const box=document.createElement('div'); box.className='panel'; box.style.marginBottom='18px';
+  if(state.tab===8){ if(window.astraRole!=='admin') return;
+    box.innerHTML=`<b>Highest grade in this school</b> <select id="topGrade">${opts(Object.keys(CBC_SUBJECTS))}</select>`; }
+  else box.innerHTML=`<b>Add all subjects for</b> <select id="subGrade">${opts(schoolGrades())}</select> <button class="btn small" id="subAdd">Add subjects</button>`;
+  main.prepend(box);
+  if(state.tab===8) subjectChooser(main);
+  box.querySelector('#topGrade')?.addEventListener('change',e=>{ office.topGrade=+e.target.value; saveOffice('set highest grade to '+office.topGrade); render(); });
+  box.querySelector('#subAdd')?.addEventListener('click',()=>{ const a=state.assessment;
+    CBC_SUBJECTS[box.querySelector('#subGrade').value].forEach(s=>{ if(!a.subjects.includes(s)) a.subjects.push(s); });
+    a.selectedSubject=a.selectedSubject||a.subjects[0];
+    render(); saveSharedAssessment(); });
 }
 
 function escapeHtml(str){

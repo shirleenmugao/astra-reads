@@ -1,0 +1,18 @@
+{
+  "name": "astra-reads",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Astra Reads combined frontend and backend",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "backup": "node --env-file-if-exists=.env backup.js",
+    "restore": "node --env-file-if-exists=.env restore-backup.js",
+    "retention": "node --env-file-if-exists=.env retention.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "better-sqlite3-multiple-ciphers": "13.2.0"
+  }
+}
