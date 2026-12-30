@@ -354,6 +354,8 @@ body.not-principal .tab[data-tab="7"],body.not-principal .tab[data-tab="8"],body
 <form id="login" style="display:grid;gap:8px"><input name="code" placeholder="School code" required><input name="login" placeholder="Username (teacher: email, parent: phone)" required><input name="password" type="password" placeholder="Password (new accounts change initial email/phone password at first login)" required><button>Log in</button></form>
 <p id="public-stats" aria-live="polite" style="font-size:13px;color:#444;margin:8px 0">Loading Astra Reads usage counts…</p>
 <p id="msg"></p></div></div>
+<footer id="gateFoot" style="position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#111;text-align:center;font-size:12px;opacity:.75;padding:6px">Developer: Shirleen Mukiri Mugao · 0703619757 · shirleenmukiri67@gmail.com</footer>
+<style>#gate[hidden]~#gateFoot{display:none}</style>
 <div id="bar" style="position:fixed;right:10px;bottom:10px;z-index:998" hidden><button id="bAdd">Add member</button> <button id="bList">Members</button></div>
 <script>
 (function(){
@@ -441,7 +443,14 @@ body.not-principal .tab[data-tab="7"],body.not-principal .tab[data-tab="8"],body
     if(me.role==='admin') window.astraMembers=(await api('members',{})).members;
     if(me.role==='teacher') window.astraTeachingAssignments=(await window.astraTeaching({op:'get'})).assignments;
     await loadOffice(); render();
+    window.astraReady=true;
   }
+  let saveTimer;
+  document.addEventListener('change',()=>{
+    if(!window.astraReady || window.astraRole!=='admin' || !state.schoolCode) return;
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>saveSchoolProfileToShared().catch(e=>alert('Not saved: '+e.message)),800);
+  });
   function requirePasswordChange(){
     $('gate').innerHTML='<div style="max-width:420px;margin:auto"><h2>Set a new password</h2><p>For account security, choose a unique password with at least 12 characters before continuing.</p><form id="firstPassword" style="display:grid;gap:8px"><input name="password" type="password" minlength="12" autocomplete="new-password" placeholder="New password (12+ characters)" required><input name="confirm" type="password" minlength="12" autocomplete="new-password" placeholder="Confirm new password" required><button>Update password</button></form><p id="firstPasswordMessage"></p></div>';
     $('firstPassword').onsubmit=async e=>{
@@ -785,7 +794,7 @@ function render(){
   root.innerHTML = `
     <div class="app">
       ${renderTabs()}
-      <main class="page">${window.astraRole==='admin' && window.astraPlan?.active && window.astraPlan.daysRemaining<=7?`<div class="panel" style="margin-top:0;border-color:#b84b32;"><b>Subscription expires in ${window.astraPlan.daysRemaining} day${window.astraPlan.daysRemaining===1?'':'s'}.</b> Renew in <a href="#" data-goto="7">Pricing</a>.</div>`:''}${renderPage()}${state.tab===8 && window.astraRole==='admin'?'<div class="panel"><b>Backup</b><p><button class="btn small" id="ofBackup">Download backup</button> Restore: <input type="file" id="ofRestore" accept=".json"></p></div>':''}</main>
+      <main class="page">${window.astraRole==='admin' && window.astraPlan?.active && window.astraPlan.daysRemaining<=7?`<div class="panel" style="margin-top:0;border-color:#b84b32;"><b>Subscription expires in ${window.astraPlan.daysRemaining} day${window.astraPlan.daysRemaining===1?'':'s'}.</b> Renew in <a href="#" data-goto="7">Pricing</a>.</div>`:''}${renderPage()}<footer style="text-align:center;font-size:12px;opacity:.75;padding:20px 8px 60px">Developer: Shirleen Mukiri Mugao · 0703619757 · shirleenmukiri67@gmail.com</footer>${state.tab===8 && window.astraRole==='admin'?'<div class="panel"><b>Backup</b><p><button class="btn small" id="ofBackup">Download backup</button> Restore: <input type="file" id="ofRestore" accept=".json"></p></div>':''}</main>
     </div>
   `;
   attachHandlers();
@@ -3150,7 +3159,7 @@ function attachOffice(){
 }
 
 
-const schoolGrades = () => Object.keys(CBC_SUBJECTS).filter(g => +g <= (office.topGrade||12));
+const schoolGrades = () => Object.keys(CBC_SUBJECTS).filter(g => +g >= (office.startGrade||1) && +g <= (office.topGrade||12));
 function pickGrades(s){ applySubjects(); const g=schoolGrades(); if(!g.includes(s.grade)){ s.grade=g[0]; s.subject=CBC_SUBJECTS[g[0]][0]; } return g; }
 
 const ALL_SUBJECTS = JSON.parse(JSON.stringify(CBC_SUBJECTS));
@@ -3162,7 +3171,7 @@ function applySubjects(){
 }
 function subjectChooser(main){
   const box=document.createElement('div'); box.className='panel'; box.style.marginBottom='18px';
-  box.innerHTML='<b>Subjects our learners take</b>'+LEVELS.filter(l=>l[2]<=(office.topGrade||12)).map(([k,label,g])=>`<p><b>${label}</b><br>${ALL_SUBJECTS[g].map(s=>`<label style="display:inline-block;margin:4px 14px 4px 0"><input type="checkbox" data-level="${k}" value="${escapeHtml(s)}" ${!office.offered?.[k]?.length||office.offered[k].includes(s)?'checked':''}> ${escapeHtml(s)}</label>`).join('')}</p>`).join('')+'<button class="btn small">Save subjects</button>';
+  box.innerHTML='<b>Subjects our learners take</b>'+LEVELS.filter(l=>l[2]<=(office.topGrade||12) && l[2]+2>=(office.startGrade||1)).map(([k,label,g])=>`<p><b>${label}</b><br>${ALL_SUBJECTS[g].map(s=>`<label style="display:inline-block;margin:4px 14px 4px 0"><input type="checkbox" data-level="${k}" value="${escapeHtml(s)}" ${!office.offered?.[k]?.length||office.offered[k].includes(s)?'checked':''}> ${escapeHtml(s)}</label>`).join('')}</p>`).join('')+'<button class="btn small">Save subjects</button>';
   box.querySelector('button').onclick=()=>{ const o={...office.offered};
     for(const [k,label] of LEVELS){ const all=[...box.querySelectorAll(`[data-level="${k}"]`)]; if(!all.length) continue;
       o[k]=all.filter(x=>x.checked).map(x=>x.value); if(!o[k].length){ alert('Tick at least one subject for '+label); return; } }
@@ -3186,11 +3195,12 @@ function levelTools(){
   const opts=list=>list.map(g=>`<option value="${g}" ${+g===(office.topGrade||12)?'selected':''}>Grade ${g}</option>`).join('');
   const box=document.createElement('div'); box.className='panel'; box.style.marginBottom='18px';
   if(state.tab===8){ if(window.astraRole!=='admin') return;
-    box.innerHTML=`<b>Highest grade in this school</b> <select id="topGrade">${opts(Object.keys(CBC_SUBJECTS))}</select>`; }
+    box.innerHTML=`<b>School starts from</b> <select id="startGrade">${Object.keys(CBC_SUBJECTS).map(g=>`<option value="${g}" ${+g===(office.startGrade||1)?'selected':''}>Grade ${g}</option>`).join('')}</select><br><br><b>Highest grade in this school</b> <select id="topGrade">${opts(Object.keys(CBC_SUBJECTS))}</select>`; }
   else box.innerHTML=`<b>Add all subjects for</b> <select id="subGrade">${opts(schoolGrades())}</select> <button class="btn small" id="subAdd">Add subjects</button>`;
   main.prepend(box);
   if(state.tab===8) subjectChooser(main);
-  box.querySelector('#topGrade')?.addEventListener('change',e=>{ office.topGrade=+e.target.value; saveOffice('set highest grade to '+office.topGrade); render(); });
+  box.querySelector('#startGrade')?.addEventListener('change',e=>{ office.startGrade=+e.target.value; if(office.startGrade>(office.topGrade||12)) office.topGrade=office.startGrade; saveOffice('set starting grade to '+office.startGrade); render(); });
+  box.querySelector('#topGrade')?.addEventListener('change',e=>{ office.topGrade=+e.target.value; if(office.topGrade<(office.startGrade||1)) office.startGrade=office.topGrade; saveOffice('set highest grade to '+office.topGrade); render(); });
   box.querySelector('#subAdd')?.addEventListener('click',()=>{ const a=state.assessment;
     CBC_SUBJECTS[box.querySelector('#subGrade').value].forEach(s=>{ if(!a.subjects.includes(s)) a.subjects.push(s); });
     a.selectedSubject=a.selectedSubject||a.subjects[0];
