@@ -547,7 +547,7 @@ const routes = {
     }
     const token = crypto.randomBytes(32).toString('hex');
     run('INSERT INTO sessions VALUES(?,?,?,?)', sha(token), sch.code, login, Date.now() + 432e5);
-    return { token, code, role: x.role, name: x.name, mustChangePassword: !!x.must_change_password, subscription: subscriptionFor(sch.code) };
+    return { token, code, login, role: x.role, name: x.name, mustChangePassword: !!x.must_change_password, subscription: subscriptionFor(sch.code) };
   },
   'change-password'(b, u) {
     const password = String(b.password || '');
@@ -663,8 +663,15 @@ const routes = {
     if (b.op === 'delete') run('DELETE FROM kv WHERE school=? AND key=?', u.school, k);
     else {
       need(typeof b.value === 'string', 'Bad value', 400);
-      if (k === 'assessment') return { value: saveAssessment(u.school, u.login, u.role, b) };
-      if (k === 'office') write(u.school, k, JSON.stringify(mergeOffice(office(u.school), JSON.parse(b.value), u.login, u.role)));
+      if (k === 'register') {
+        const next = JSON.parse(b.value), old = JSON.parse(read(u.school, 'register') || '{}');
+        const attendance = { ...(old.attendance || {}) };
+        for (const c of JSON.parse(read(u.school, 'profile') || '{}').classes || [])
+          if (String(c.classTeacherLogin || '').trim().toLowerCase() === String(u.login).toLowerCase() && next.attendance?.[c.id]) attendance[c.id] = next.attendance[c.id];
+        write(u.school, k, JSON.stringify({ ...next, attendance }));
+      }
+      else if (k === 'assessment') return { value: saveAssessment(u.school, u.login, u.role, b) };
+      else if (k === 'office') write(u.school, k, JSON.stringify(mergeOffice(office(u.school), JSON.parse(b.value), u.login, u.role)));
       else if (k === 'profile') {
         let profile;
         try { profile = JSON.parse(scrub(b.value)); }
