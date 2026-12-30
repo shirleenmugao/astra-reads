@@ -356,6 +356,7 @@ body.not-principal .tab[data-tab="7"],body.not-principal .tab[data-tab="8"],body
 <p id="msg"></p></div></div>
 <footer id="gateFoot" style="position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;color:#111;text-align:center;font-size:12px;opacity:.75;padding:6px">Developer: Shirleen Mukiri Mugao · 0703619757 · shirleenmukiri67@gmail.com</footer>
 <style>#gate[hidden]~#gateFoot{display:none}</style>
+<button id="logoutBtn" hidden onclick="location.reload()" style="position:fixed;top:8px;right:8px;z-index:1001;padding:6px 12px">Log out</button>
 <div id="bar" style="position:fixed;right:10px;bottom:10px;z-index:998" hidden><button id="bAdd">Add member</button> <button id="bList">Members</button></div>
 <script>
 (function(){
@@ -465,7 +466,7 @@ body.not-principal .tab[data-tab="7"],body.not-principal .tab[data-tab="8"],body
   $('pay').onsubmit=async e=>{ e.preventDefault(); try{ $('msg').textContent=(await api('billing',{...creds,...data(e)})).message; e.target.reset(); }catch(x){ $('msg').textContent=x.message; } };
   $('login').onsubmit=async e=>{ e.preventDefault();
     try{
-      me=await api('login',data(e)); token=me.token;
+      me=await api('login',data(e)); token=me.token; window.astraLogin=String(me.login).toLowerCase(); document.getElementById('logoutBtn').hidden=false;
       if(me.mustChangePassword){ requirePasswordChange(); return; }
       await enterApp();
     }catch(x){ $('gate').hidden=false; $('msg').textContent=x.message; }
@@ -1379,7 +1380,8 @@ function renderClassRegister(){
         </div>
         <div class="field">
           <label>${t('crClassTeacher')}</label>
-          <input type="text" id="crClassTeacherInput" placeholder="${t('crClassTeacherPlaceholder')}" value="${escapeHtml(cls.classTeacher||'')}">
+          <input type="text" id="crClassTeacherInput" ${window.astraRole==='admin'?'':'disabled'} placeholder="${t('crClassTeacherPlaceholder')}" value="${escapeHtml(cls.classTeacher||'')}">
+          <label>Class teacher's login email (only this person marks attendance)</label><input type="email" id="crClassTeacherLogin" ${window.astraRole==='admin'?'':'disabled'} value="${escapeHtml(cls.classTeacherLogin||'')}">
         </div>
         <div class="field">
           <label>${t('crWeeksLabel')}</label>
@@ -1432,7 +1434,7 @@ function renderClassRegister(){
                   <tr>
                     <td>${si+1}</td>
                     <td class="slot" style="text-align:left;">${escapeHtml(s)}</td>
-                    ${REGISTER_DAYS.map(d=>`<td><input type="checkbox" class="attendance-check crAttendanceCheck" data-student="${si}" data-day="${d}" ${rowAtt[d]?'checked':''}></td>`).join('')}
+                    ${REGISTER_DAYS.map(d=>`<td><input type="checkbox" class="attendance-check crAttendanceCheck" ${(cls.classTeacherLogin||'')===window.astraLogin?'':'disabled'} data-student="${si}" data-day="${d}" ${rowAtt[d]?'checked':''}></td>`).join('')}
                     <td class="slot">${presentCount}/5</td>
                   </tr>
                 `;
@@ -1982,17 +1984,17 @@ function classDisplayName(cls){
 
 function renderTeachingSettings(){
   const rows=state.teachingRows;
-  return `<div class="section-head"><div class="eyebrow">Teacher menu</div><h2>My subjects & classes</h2><p>Choose the class or stream you teach, list your subjects, and mark classes where you are the class teacher. These settings are encrypted and used to limit mark entry to your assignments.</p></div>
+  return `<div class="section-head"><div class="eyebrow">Teacher menu</div><h2>My subjects & classes</h2><p>Choose the class or stream you teach, list your subjects, then tap Save assignments. These settings are encrypted and used to limit mark entry to your assignments.</p></div>
     ${state.teachingLoading?'<div class="panel">Loading your assignments…</div>':''}
     ${state.teachingError?`<div class="panel" role="alert">${escapeHtml(state.teachingError)}</div>`:''}
     <div class="panel" style="max-width:760px">
       ${state.classes.length?rows.map((row,index)=>`<div class="class-card teacher-assignment" data-assignment="${index}">
         <div class="row"><div class="field"><label>Class / stream</label><select class="teachingClass" data-row="${index}">${state.classes.map(cls=>`<option value="${escapeHtml(cls.id)}" ${row.classId===cls.id?'selected':''}>${escapeHtml(classDisplayName(cls))}</option>`).join('')}</select></div>
         <div class="field"><label>Subjects (comma-separated)</label><input class="teachingSubjects" data-row="${index}" value="${escapeHtml((row.subjects||[]).join(', '))}" placeholder="e.g. Mathematics, English"></div></div>
-        <label><input type="checkbox" class="teachingClassTeacher" data-row="${index}" ${row.isClassTeacher?'checked':''}> I am the class teacher for this class</label>
+        <details><summary class="btn ghost small">Choose subjects</summary>${[...new Set(Object.values(CBC_SUBJECTS).flat())].map(n=>`<label style="display:block"><input type="checkbox" class="pickSubject" data-row="${index}" value="${escapeHtml(n)}" ${(row.subjects||[]).includes(n)?'checked':''}> ${escapeHtml(n)}</label>`).join('')}</details>
         <button class="btn ghost small" type="button" data-remove-assignment="${index}">Remove class</button>
       </div>`).join(''):'<p class="footnote">Add classes and streams in school settings before creating teaching assignments.</p>'}
-      <button class="btn ghost small" type="button" id="addTeachingRow" ${!state.classes.length?'disabled':''}>Add class assignment</button>
+      <button class="btn ghost small" type="button" id="addTeachingRow">Add class assignment</button>
       <button class="btn small" type="button" id="saveTeachingAssignments" ${!state.classes.length?'disabled':''}>Save assignments</button>
       <p class="footnote">A class can have only one teacher designated as its class teacher. Subject assignments are checked by the server before marks can be saved.</p>
     </div>`;
@@ -2137,6 +2139,7 @@ function attachHandlers(){
     if(addTeachingRow) addTeachingRow.addEventListener('click',()=>{
       const cls=state.classes[0];
       if(cls) state.teachingRows.push({classId:cls.id,subjects:[],isClassTeacher:false});
+      else alert('No classes yet. Ask the administrator to add them, then log in again.');
       render();
     });
     document.querySelectorAll('[data-remove-assignment]').forEach(button=>button.addEventListener('click',()=>{
@@ -2154,6 +2157,12 @@ function attachHandlers(){
     document.querySelectorAll('.teachingClassTeacher').forEach(input=>input.addEventListener('change',()=>{
       const row=state.teachingRows[Number(input.dataset.row)];
       if(row) row.isClassTeacher=input.checked;
+    }));
+    document.querySelectorAll('.pickSubject').forEach(box=>box.addEventListener('change',()=>{
+      const row=state.teachingRows[Number(box.dataset.row)]; if(!row) return;
+      const set=new Set(row.subjects); box.checked?set.add(box.value):set.delete(box.value);
+      row.subjects=[...set];
+      document.querySelector(`.teachingSubjects[data-row="${box.dataset.row}"]`).value=row.subjects.join(', ');
     }));
     const saveTeaching=document.getElementById('saveTeachingAssignments');
     if(saveTeaching) saveTeaching.addEventListener('click',guard(async()=>{
@@ -2345,6 +2354,10 @@ function attachHandlers(){
     });
     crClassTeacherInput.addEventListener('change', ()=>{ if(state.schoolCode) saveSchoolProfileToShared(); });
   }
+  document.getElementById('crClassTeacherLogin')?.addEventListener('change', e=>{
+    const cls = state.classes.find(c=>c.id===state.register.selectedClassId);
+    if(cls) cls.classTeacherLogin = e.target.value.trim().toLowerCase();
+  });
   const crWeeksInput = document.getElementById('crWeeksInput');
   if(crWeeksInput) crWeeksInput.addEventListener('change', e=>{
     state.register.weeksPerTerm = Math.max(1, parseInt(e.target.value) || 1);
